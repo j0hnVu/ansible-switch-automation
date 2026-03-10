@@ -1,0 +1,46 @@
+############## role_init ##############
+
+motd_banner: "******* AUTHORIZED ACCESS ONLY - All activity is logged *******"
+
+snmp: true
+
+nameservers:
+  - 1.1.1.1
+  - 1.0.0.1
+
+ntp_servers:
+  - 1.1.1.1
+  - 1.0.0.1
+
+timezone: HCM plus 7
+
+enabled_service:
+  - ssh
+  - password-encryption
+  - http
+
+disabled_service:
+  - telnet
+  - dhcp-server
+
+#jumboframe: true
+
+#users:
+#  - name: testuser
+#    configured_password: testing@
+#    privilege: 15
+
+#del_users:
+#  - testuser
+
+#ssh_allowed_users:
+#  - testuser
+
+#syslog_hosts:
+
+#vlans:
+  #- vlan_id: 64
+    #name: PC-Printer_64
+
+#del_vlans:
+#  - vlan_id: VLAN_CAN_XOA1

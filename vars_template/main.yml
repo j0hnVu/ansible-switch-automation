@@ -1,0 +1,108 @@
+############## awplus_init ##############
+
+motd_banner: "******* AUTHORIZED ACCESS ONLY - All activity is logged *******"
+
+snmp: true
+
+nameservers:
+  - 1.1.1.1
+  - 1.0.0.1
+
+ntp_servers:
+  - 0.vn.pool.ntp.org
+  - 1.vn.pool.ntp.org
+
+timezone: HCM plus 7
+
+enabled_service:
+  - ssh
+  - password-encryption
+  - http
+
+disabled_service:
+  - telnet
+  - dhcp-server
+
+jumboframe: true
+
+#users:
+#  - name: testuser
+#    configured_password: testing@lmao
+#    privilege: 15
+
+del_users:
+  - testuser
+
+#ssh_allowed_users:
+#  - testuser
+
+#syslog_hosts:
+
+############## awplus_netconf ##############
+
+#vlans:
+#  - name: testing
+#    vlan_id: 9
+#    state: active
+
+del_vlans:
+#  - vlan_id: 9
+#  - vlan_id: 100
+
+interfaces:
+  - name: #port2.0.2
+    description: #SR-R750-ESX2
+    enabled: #true
+    speed: #auto
+    duplex: #auto
+    mtu: #1500
+  - name: #port1.0.2
+    description: #SR-R750-ESX3
+    enabled: #true
+    speed: #auto
+    duplex: #auto
+    mtu: #9000
+
+l2_interfaces:
+  - name: port2.0.2
+    access:
+      vlan: 13
+  - name: port2.0.3
+    access:
+      vlan: 20
+  - name:
+    trunk:
+      allowed_vlans: 10-18
+      native_vlan: 1
+
+#l3_interfaces:
+#  - name: #port2.0.2
+#    ipv4:
+#      address:
+#      dhcp_client: 
+#      dhcp_hostname: 
+#      secondary: 
+#    ipv6:
+#      address:
+
+lacp:
+  priority: #32768
+  interface:
+  - members:
+    -   member: port1.0.7
+        mode: active
+    -   member: port2.0.7
+        mode: active
+    name: '4'
+  - members:
+    -   member: port1.0.15
+        mode: active
+    -   member: port2.0.15
+        mode: active
+    name: '1'
+  - members:
+    -   member: port1.0.16
+        mode: active
+    -   member: port2.0.16
+        mode: active
+    name: '2'

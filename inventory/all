@@ -1,0 +1,17 @@
+[switch:children]
+cisco
+alliedtelesis
+
+[alliedtelesis:children]
+CORE
+LAN
+TEST
+
+[cisco]
+cisco_switch1.example.com ansible_user=your_user ansible_password=your_password
+cisco_switch2.example.com ansible_user=your_user ansible_password=your_password
+
+[cisco:vars]
+ansible_network_os=cisco.ios.ios
+ansible_connection=ansible.netcommon.network_cli
+
